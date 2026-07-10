@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% load post_extras %}
+{% block title %}{{ post.author.username }}'s post | LokNet{% endblock %}
+
+{% block content %}
+<div class="post-detail card">
+    <header class="post-card-header">
+        <a href="{% url 'accounts:profile' username=post.author.username %}" class="post-author">
+            <img src="{{ post.author.profile.avatar_url }}" alt="{{ post.author.username }}">
+            <div>
+                <strong>{{ post.author.username }}</strong>
+                <span class="muted small">{{ post.created_at|date:"M d, Y - H:i" }}</span>
+            </div>
+        </a>
+        {% if post.category %}<span class="badge">{{ post.category.name }}</span>{% endif %}
+    </header>
+
+    <p class="post-content large">{{ post.content }}</p>
+    {% if post.image %}<img class="post-image" src="{{ post.image.url }}" alt="Post image">{% endif %}
+
+    <footer class="post-card-footer">
+        <button
+            class="like-btn {% if post|liked_by:user %}liked{% endif %}"
+            data-post-id="{{ post.pk }}"
+            {% if not user.is_authenticated %}disabled title="Login to like posts"{% endif %}>
+            <span class="heart">{% if post|liked_by:user %}❤️{% else %}🤍{% endif %}</span>
+            <span class="like-count">{{ post.like_count }}</span>
+        </button>
+        <span class="comment-link">💬 {{ post.comment_count }} comments</span>
+
+        {% if post.author == user %}
+            <a href="{% url 'posts:edit_post' pk=post.pk %}" class="post-action">Edit</a>
+            <form method="post" action="{% url 'posts:delete_post' pk=post.pk %}" class="inline-form"
+                  onsubmit="return confirm('Delete this post?');">
+                {% csrf_token %}
+                <button type="submit" class="post-action danger">Delete</button>
+            </form>
+        {% endif %}
+    </footer>
+</div>
+
+<section id="comments" class="comments-section">
+    <h2 class="section-title">Comments ({{ post.comment_count }})</h2>
+
+    {% if user.is_authenticated %}
+    <form method="post" action="{% url 'posts:add_comment' pk=post.pk %}" class="comment-form-top">
+        {% csrf_token %}
+        <input type="text" name="content" placeholder="Add a comment..." required maxlength="500">
+        <button type="submit" class="btn btn-primary btn-sm">Comment</button>
+    </form>
+    {% else %}
+        <p class="muted"><a href="{% url 'accounts:login' %}">Log in</a> to join the conversation.</p>
+    {% endif %}
+
+    <div class="comment-list">
+        {% for comment in comments %}
+            {% include 'posts/_comment.html' %}
+        {% empty %}
+            <p class="muted">No comments yet. Be the first!</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}Discover People | LokNet{% endblock %}
+
+{% block content %}
+<h1 class="section-title">Discover People</h1>
+
+<div class="user-grid">
+    {% for u in users %}
+        <div class="user-card card">
+            <a href="{% url 'accounts:profile' username=u.username %}">
+                <img src="{{ u.profile.avatar_url }}" alt="{{ u.username }}">
+                <span>{{ u.username }}</span>
+            </a>
+            <p class="muted small">{{ u.profile.bio|truncatechars:60 }}</p>
+        </div>
+    {% empty %}
+        <p class="muted">No other users yet.</p>
+    {% endfor %}
+</div>
+{% endblock %}

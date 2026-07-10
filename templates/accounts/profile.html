@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block title %}{{ profile_user.username }} | LokNet{% endblock %}
+
+{% block content %}
+<div class="profile-header card">
+    <img class="profile-avatar" src="{{ profile_user.profile.avatar_url }}" alt="{{ profile_user.username }}">
+
+    <div class="profile-info">
+        <div class="profile-info-top">
+            <h1>{{ profile_user.username }}</h1>
+
+            {% if user == profile_user %}
+                <a href="{% url 'accounts:edit_profile' %}" class="btn btn-outline btn-sm">Edit Profile</a>
+            {% elif user.is_authenticated %}
+                <button
+                    class="btn btn-sm follow-btn {% if is_following %}btn-outline following{% else %}btn-primary{% endif %}"
+                    data-username="{{ profile_user.username }}"
+                    data-following="{{ is_following|yesno:'true,false' }}">
+                    {% if is_following %}Following{% else %}Follow{% endif %}
+                </button>
+            {% endif %}
+        </div>
+
+        <p class="profile-bio">{{ profile_user.profile.bio|default:"No bio yet." }}</p>
+
+        <div class="profile-stats">
+            <span><strong>{{ post_count }}</strong> Posts</span>
+            <span><strong class="follower-count">{{ follower_count }}</strong> Followers</span>
+            <span><strong>{{ following_count }}</strong> Following</span>
+        </div>
+    </div>
+</div>
+
+<h2 class="section-title">Posts</h2>
+<div class="post-grid">
+    {% for post in posts %}
+        {% include 'posts/_post_card.html' %}
+    {% empty %}
+        <p class="muted">No posts yet.</p>
+    {% endfor %}
+</div>
+{% endblock %}

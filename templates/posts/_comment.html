@@ -1,0 +1,30 @@
+{# Recursive partial: renders one comment, then its replies underneath it. #}
+<div class="comment {% if comment.is_reply %}comment-reply{% endif %}">
+    <img class="comment-avatar" src="{{ comment.author.profile.avatar_url }}" alt="{{ comment.author.username }}">
+    <div class="comment-body">
+        <div class="comment-meta">
+            <strong>{{ comment.author.username }}</strong>
+            <span class="muted small">{{ comment.created_at|timesince }} ago</span>
+        </div>
+        <p>{{ comment.content }}</p>
+
+        {% if user.is_authenticated %}
+        <button class="reply-toggle" data-comment-id="{{ comment.id }}">Reply</button>
+        <form class="reply-form hidden" data-comment-id="{{ comment.id }}"
+              method="post" action="{% url 'posts:add_comment' pk=post.pk %}">
+            {% csrf_token %}
+            <input type="hidden" name="parent_id" value="{{ comment.id }}">
+            <input type="text" name="content" placeholder="Write a reply..." required maxlength="500">
+            <button type="submit" class="btn btn-primary btn-xs">Reply</button>
+        </form>
+        {% endif %}
+
+        {% if comment.replies.all %}
+        <div class="comment-replies">
+            {% for reply in comment.replies.all %}
+                {% include 'posts/_comment.html' with comment=reply %}
+            {% endfor %}
+        </div>
+        {% endif %}
+    </div>
+</div>

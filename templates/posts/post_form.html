@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}{% if is_edit %}Edit Post{% else %}New Post{% endif %} | LokNet{% endblock %}
+
+{% block content %}
+<div class="auth-card">
+    <h1>{% if is_edit %}Edit Post{% else %}Create a Post{% endif %}</h1>
+
+    <form method="post" enctype="multipart/form-data" class="auth-form">
+        {% csrf_token %}
+        {% for field in form %}
+            <label>{{ field.label }}</label>
+            {{ field }}
+            {% if field.errors %}<div class="field-error">{{ field.errors|striptags }}</div>{% endif %}
+        {% endfor %}
+        <button type="submit" class="btn btn-primary btn-block">
+            {% if is_edit %}Save Changes{% else %}Publish Post{% endif %}
+        </button>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% block title %}Feed | LokNet{% endblock %}
+
+{% block content %}
+<div class="feed-layout">
+    <div class="feed-main">
+        {% if active_category %}
+            <h1 class="section-title">#{{ active_category.name }}</h1>
+        {% else %}
+            <h1 class="section-title">Home Feed</h1>
+        {% endif %}
+
+        {% if user.is_authenticated %}
+        <div class="card quick-post">
+            <form method="post" action="{% url 'posts:create_post' %}" enctype="multipart/form-data">
+                {% csrf_token %}
+                {{ post_form.content }}
+                <div class="quick-post-row">
+                    {{ post_form.category }}
+                    {{ post_form.image }}
+                    <button type="submit" class="btn btn-primary btn-sm">Post</button>
+                </div>
+            </form>
+        </div>
+        {% endif %}
+
+        <div class="post-list">
+            {% for post in page_obj %}
+                {% include 'posts/_post_card.html' %}
+            {% empty %}
+                <p class="muted">No posts yet. Be the first to share something!</p>
+            {% endfor %}
+        </div>
+
+        {% if page_obj.has_other_pages %}
+        <div class="pagination">
+            {% if page_obj.has_previous %}
+                <a href="?page={{ page_obj.previous_page_number }}{% if active_category %}&category={{ active_category.slug }}{% endif %}">&laquo; Prev</a>
+            {% endif %}
+            <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+            {% if page_obj.has_next %}
+                <a href="?page={{ page_obj.next_page_number }}{% if active_category %}&category={{ active_category.slug }}{% endif %}">Next &raquo;</a>
+            {% endif %}
+        </div>
+        {% endif %}
+    </div>
+
+    <aside class="feed-sidebar">
+        <div class="card">
+            <h3>Categories</h3>
+            <ul class="sidebar-categories">
+                {% for category in categories %}
+                    <li><a href="?category={{ category.slug }}">{{ category.name }}</a></li>
+                {% endfor %}
+            </ul>
+        </div>
+    </aside>
+</div>
+{% endblock %}

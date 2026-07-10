@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}Edit Profile | LokNet{% endblock %}
+
+{% block content %}
+<div class="auth-card">
+    <h1>Edit Profile</h1>
+
+    <form method="post" enctype="multipart/form-data" class="auth-form">
+        {% csrf_token %}
+
+        <label>First name</label>
+        {{ user_form.first_name }}
+
+        <label>Last name</label>
+        {{ user_form.last_name }}
+
+        <label>Bio</label>
+        {{ profile_form.bio }}
+
+        <label>Avatar</label>
+        {{ profile_form.avatar }}
+
+        <button type="submit" class="btn btn-primary btn-block">Save Changes</button>
+    </form>
+</div>
+{% endblock %}

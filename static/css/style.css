@@ -1,0 +1,271 @@
+/* =========================================================
+   LokNet - main stylesheet
+   Organized: variables -> reset -> layout -> components -> responsive
+   ========================================================= */
+
+:root {
+    --primary: #6c5ce7;
+    --primary-dark: #5a4bd1;
+    --danger: #e74c3c;
+    --text: #2d2d3a;
+    --muted: #8a8aa3;
+    --card-bg: rgba(255, 255, 255, 0.92);
+    --border: #ece9f7;
+    --radius: 14px;
+    --shadow: 0 4px 18px rgba(46, 41, 78, 0.08);
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    color: var(--text);
+    min-height: 100vh;
+}
+
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; margin: 0; padding: 0; }
+
+/* ---------------------------------------------------------
+   Animated dynamic background
+   --------------------------------------------------------- */
+.animated-bg {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(-45deg, #6c5ce7, #a29bfe, #74b9ff, #81ecec);
+    background-size: 400% 400%;
+    animation: gradientShift 18s ease infinite;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* ---------------------------------------------------------
+   Navbar
+   --------------------------------------------------------- */
+.navbar {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 14px 28px;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(10px);
+    box-shadow: var(--shadow);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    flex-wrap: wrap;
+}
+
+.navbar-brand a {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--primary);
+}
+.navbar-brand span { color: var(--text); }
+
+.navbar-categories {
+    display: flex;
+    gap: 6px;
+    flex: 1;
+    overflow-x: auto;
+}
+.navbar-categories li a {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    color: var(--muted);
+    white-space: nowrap;
+    transition: 0.2s;
+}
+.navbar-categories li a:hover,
+.navbar-categories li a.active {
+    background: var(--primary);
+    color: #fff;
+}
+
+.navbar-actions { display: flex; align-items: center; gap: 12px; margin-left: auto; }
+.navbar-avatar img {
+    width: 34px; height: 34px; border-radius: 50%;
+    object-fit: cover; border: 2px solid var(--primary);
+}
+.nav-link { color: var(--text); font-weight: 500; }
+.navbar-toggle { display: none; background: none; border: none; font-size: 1.4rem; cursor: pointer; }
+
+/* ---------------------------------------------------------
+   Layout / containers
+   --------------------------------------------------------- */
+.page-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 24px 16px 60px;
+}
+
+.card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 20px;
+    margin-bottom: 18px;
+    animation: fadeInUp 0.35s ease;
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.section-title { margin: 10px 0 16px; font-size: 1.4rem; }
+.muted { color: var(--muted); }
+.small { font-size: 0.82rem; }
+
+.feed-layout { display: grid; grid-template-columns: 2.2fr 1fr; gap: 24px; align-items: start; }
+.feed-sidebar { position: sticky; top: 90px; }
+.sidebar-categories li a { display: block; padding: 6px 0; color: var(--text); }
+.sidebar-categories li a:hover { color: var(--primary); }
+
+/* ---------------------------------------------------------
+   Buttons & forms
+   --------------------------------------------------------- */
+.btn {
+    display: inline-block;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-primary:hover { background: var(--primary-dark); }
+.btn-outline { background: transparent; border: 2px solid var(--primary); color: var(--primary); }
+.btn-sm { padding: 6px 14px; font-size: 0.85rem; }
+.btn-xs { padding: 4px 10px; font-size: 0.75rem; }
+.btn-block { width: 100%; }
+
+input[type="text"], input[type="password"], input[type="email"],
+input[type="file"], textarea, select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin: 6px 0 14px;
+    font-family: inherit;
+    font-size: 0.95rem;
+}
+textarea { resize: vertical; }
+label { font-weight: 600; font-size: 0.88rem; }
+.field-error { color: var(--danger); font-size: 0.8rem; margin-top: -10px; margin-bottom: 10px; }
+
+.auth-card { max-width: 440px; margin: 20px auto; }
+.auth-card h1 { margin-bottom: 4px; }
+
+.quick-post-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.quick-post-row select, .quick-post-row input[type="file"] { flex: 1; margin: 0; min-width: 140px; }
+
+/* ---------------------------------------------------------
+   Posts
+   --------------------------------------------------------- */
+.post-card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.post-author { display: flex; align-items: center; gap: 10px; }
+.post-author img { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; }
+.badge { background: #f0edfe; color: var(--primary); padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; }
+
+.post-card-body-link { display: block; }
+.post-content { margin: 6px 0 12px; line-height: 1.5; white-space: pre-wrap; }
+.post-content.large { font-size: 1.05rem; }
+.post-image { width: 100%; border-radius: 10px; max-height: 420px; object-fit: cover; margin-bottom: 10px; }
+
+.post-card-footer { display: flex; align-items: center; gap: 18px; border-top: 1px solid var(--border); padding-top: 10px; }
+.like-btn {
+    background: none; border: none; cursor: pointer; display: flex; align-items: center; gap: 6px;
+    font-size: 0.95rem; color: var(--muted); transition: transform 0.15s;
+}
+.like-btn:disabled { cursor: not-allowed; opacity: 0.6; }
+.like-btn.liked { color: var(--danger); }
+.like-btn .heart.pulse { animation: pulse 0.3s ease; }
+@keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.35); } 100% { transform: scale(1); } }
+
+.comment-link { color: var(--muted); font-size: 0.95rem; }
+.post-action { color: var(--muted); font-size: 0.85rem; margin-left: auto; }
+.post-action.danger { color: var(--danger); background: none; border: none; cursor: pointer; font: inherit; }
+.inline-form { display: inline; margin-left: 12px; }
+
+.post-grid, .post-list { display: flex; flex-direction: column; gap: 16px; }
+
+.pagination { display: flex; gap: 14px; justify-content: center; align-items: center; margin-top: 20px; }
+.pagination a { color: var(--primary); font-weight: 600; }
+
+/* ---------------------------------------------------------
+   Comments (nested)
+   --------------------------------------------------------- */
+.comments-section { margin-top: 10px; }
+.comment-form-top { display: flex; gap: 10px; margin-bottom: 16px; }
+.comment-form-top input { margin: 0; flex: 1; }
+
+.comment { display: flex; gap: 10px; margin-bottom: 14px; }
+.comment-avatar { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+.comment-body { background: var(--card-bg); border-radius: 10px; padding: 10px 14px; flex: 1; box-shadow: var(--shadow); }
+.comment-meta { display: flex; gap: 8px; align-items: baseline; }
+.comment-replies { margin-top: 10px; margin-left: 20px; border-left: 2px solid var(--border); padding-left: 12px; }
+.comment-reply { }
+.reply-toggle { background: none; border: none; color: var(--primary); font-size: 0.78rem; cursor: pointer; padding: 0; }
+.reply-form { display: flex; gap: 8px; margin-top: 8px; }
+.reply-form input { margin: 0; flex: 1; }
+.reply-form.hidden { display: none; }
+
+/* ---------------------------------------------------------
+   Profile page
+   --------------------------------------------------------- */
+.profile-header { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+.profile-avatar { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; border: 3px solid var(--primary); }
+.profile-info { flex: 1; min-width: 220px; }
+.profile-info-top { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.profile-bio { margin: 6px 0; color: var(--text); }
+.profile-stats { display: flex; gap: 20px; color: var(--muted); font-size: 0.9rem; }
+.follow-btn.following { }
+
+.user-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 16px; }
+.user-card { text-align: center; }
+.user-card img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; margin-bottom: 8px; }
+.user-card span { display: block; font-weight: 600; }
+
+/* ---------------------------------------------------------
+   Messages
+   --------------------------------------------------------- */
+.messages { margin-bottom: 16px; }
+.alert { padding: 10px 16px; border-radius: 8px; margin-bottom: 8px; font-size: 0.9rem; }
+.alert-success { background: #d7f7e4; color: #1c7a4d; }
+.alert-error { background: #fbdada; color: #b5312a; }
+.alert-info { background: #dceeff; color: #1c5d99; }
+.alert-warning { background: #fff3cd; color: #8a6d1a; }
+
+/* ---------------------------------------------------------
+   Responsive
+   --------------------------------------------------------- */
+@media (max-width: 860px) {
+    .feed-layout { grid-template-columns: 1fr; }
+    .feed-sidebar { position: static; order: 2; }
+}
+
+@media (max-width: 640px) {
+    .navbar { padding: 12px 16px; }
+    .navbar-categories {
+        display: none;
+        width: 100%;
+        order: 3;
+        flex-direction: column;
+    }
+    .navbar-categories.open { display: flex; }
+    .navbar-toggle { display: block; }
+    .profile-header { flex-direction: column; text-align: center; }
+    .profile-info-top { justify-content: center; }
+    .post-card-footer { flex-wrap: wrap; }
+}
